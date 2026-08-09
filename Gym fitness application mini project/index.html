@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Fit | Professional Workout & Fitness Tracker</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <span class="brand-name">APEX FIT</span>
+      </div>
+
+      <nav class="nav-menu">
+        <li class="nav-item active" data-screen="dashboard">
+          <a href="#dashboard"><i class="fa-solid fa-chart-simple"></i> Dashboard</a>
+        </li>
+        <li class="nav-item" data-screen="workouts">
+          <a href="#workouts"><i class="fa-solid fa-dumbbell"></i> Workouts</a>
+        </li>
+        <li class="nav-item" data-screen="exercises">
+          <a href="#exercises"><i class="fa-solid fa-book-open"></i> Exercises</a>
+        </li>
+        <li class="nav-item" data-screen="calculators">
+          <a href="#calculators"><i class="fa-solid fa-calculator"></i> Calculators</a>
+        </li>
+        <li class="nav-item" data-screen="nutrition">
+          <a href="#nutrition"><i class="fa-solid fa-apple-whole"></i> Nutrition</a>
+        </li>
+        <li class="nav-item" data-screen="progress">
+          <a href="#progress"><i class="fa-solid fa-arrow-trend-up"></i> Progress</a>
+        </li>
+      </nav>
+
+      <div class="nav-profile">
+        <div class="avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">User Profile</div>
+          <div class="user-level">Tier 2: Gym Warrior</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Bottom Navigation (Visible on mobile view) -->
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-menu">
+        <li class="mobile-nav-item active" data-screen="dashboard">
+          <a href="#dashboard"><i class="fa-solid fa-chart-simple"></i>Dash</a>
+        </li>
+        <li class="mobile-nav-item" data-screen="workouts">
+          <a href="#workouts"><i class="fa-solid fa-dumbbell"></i>Workouts</a>
+        </li>
+        <li class="mobile-nav-item" data-screen="exercises">
+          <a href="#exercises"><i class="fa-solid fa-book-open"></i>Library</a>
+        </li>
+        <li class="mobile-nav-item" data-screen="calculators">
+          <a href="#calculators"><i class="fa-solid fa-calculator"></i>Calcs</a>
+        </li>
+        <li class="mobile-nav-item" data-screen="nutrition">
+          <a href="#nutrition"><i class="fa-solid fa-apple-whole"></i>Diet</a>
+        </li>
+        <li class="mobile-nav-item" data-screen="progress">
+          <a href="#progress"><i class="fa-solid fa-arrow-trend-up"></i>Stats</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Action Bar -->
+      <header class="app-header">
+        <div class="header-title">
+          <h1 id="greeting-text">Welcome back, Athlete!</h1>
+          <p id="header-date">Monday, June 8</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-icon" id="btn-notification">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge"></span>
+          </button>
+          <button class="btn-icon" id="btn-reset-data" title="Reset All Data">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- SCREEN: DASHBOARD -->
+      <section id="screen-dashboard" class="app-screen active">
+        <!-- 4 Quick Stats Cards -->
+        <div class="dashboard-grid">
+          <div class="glass-card stat-card calories">
+            <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-calories">0</span>
+              <span class="stat-label">Active Calories (kcal)</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card water">
+            <div class="stat-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-water">0 ml</span>
+              <span class="stat-label">Water Hydration</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card duration">
+            <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-duration">0 min</span>
+              <span class="stat-label">Exercise Duration</span>
+            </div>
+          </div>
+          <div class="glass-card stat-card workouts-count">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-sessions">0</span>
+              <span class="stat-label">Sessions Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Details Section -->
+        <div class="dashboard-details-grid">
+          <!-- Daily Goal Progress Widget -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fa-solid fa-circle-notch"></i> Daily Active Targets</h2>
+            </div>
+            <div class="activity-widget">
+              <div class="ring-container">
+                <svg class="ring-svg" width="140" height="140">
+                  <defs>
+                    <linearGradient id="limeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#A3E635" />
+                      <stop offset="100%" stop-color="#22D3EE" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="70" cy="70" r="60" />
+                  <circle class="ring-fg" id="daily-progress-ring" cx="70" cy="70" r="60" />
+                </svg>
+                <div class="ring-text">
+                  <div class="ring-percent" id="daily-active-pct">0%</div>
+                  <div class="ring-desc">Complete</div>
+                </div>
+              </div>
+
+              <div class="activity-stats">
+                <div class="activity-progress-bar">
+                  <div class="bar-labels">
+                    <span>Calories (Target: 2,500 kcal)</span>
+                    <span id="label-cal-pct">0%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill calorie-fill-bar" id="bar-fill-calories"></div>
+                  </div>
+                </div>
+                <div class="activity-progress-bar">
+                  <div class="bar-labels">
+                    <span>Water (Target: 3,000 ml)</span>
+                    <span id="label-water-pct">0%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill water-fill-bar" id="bar-fill-water"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Fitness Checklist -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fa-solid fa-list-check"></i> Daily Habits</h2>
+            </div>
+            <div class="checklist-container" id="daily-checklist">
+              <div class="checklist-item" data-task="weight">
+                <div class="checkbox-custom"><i class="fa-solid fa-check"></i></div>
+                <span class="checklist-text">Check-in and update weight</span>
+              </div>
+              <div class="checklist-item" data-task="workout">
+                <div class="checkbox-custom"><i class="fa-solid fa-check"></i></div>
+                <span class="checklist-text">Perform active workout session</span>
+              </div>
+              <div class="checklist-item" data-task="water">
+                <div class="checkbox-custom"><i class="fa-solid fa-check"></i></div>
+                <span class="checklist-text">Drink at least 2,500ml water</span>
+              </div>
+              <div class="checklist-item" data-task="meals">
+                <div class="checkbox-custom"><i class="fa-solid fa-check"></i></div>
+                <span class="checklist-text">Log breakfast, lunch, and dinner</span>
+              </div>
+              <div class="checklist-item" data-task="stretch">
+                <div class="checkbox-custom"><i class="fa-solid fa-check"></i></div>
+                <span class="checklist-text">Do 10 minutes of post-workout stretch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: WORKOUTS -->
+      <section id="screen-workouts" class="app-screen">
+        <div class="workout-section-grid">
+          <!-- Preset Workouts Library -->
+          <div>
+            <div class="card-header">
+              <h2 class="card-title"><i class="fa-solid fa-list"></i> Select a Training Routine</h2>
+              <button class="btn-primary" id="btn-open-custom-workout">
+                <i class="fa-solid fa-plus"></i> Custom Routine
+              </button>
+            </div>
+            
+            <div class="workout-cards-grid" id="preset-workouts-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Active Training Session / Timer -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title" id="active-workout-title"><i class="fa-solid fa-clock"></i> Gym Stopwatch</h2>
+            </div>
+            <div class="timer-container">
+              <div class="timer-radial">
+                <svg class="timer-radial-svg" width="180" height="180">
+                  <defs>
+                    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#EC4899" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="timer-bg" cx="90" cy="90" r="80" />
+                  <circle class="timer-fg" id="timer-progress-ring" cx="90" cy="90" r="80" />
+                </svg>
+                <div class="timer-display">
+                  <div class="timer-clock" id="timer-text">00:00</div>
+                  <div class="timer-status" id="timer-status">Ready</div>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn-danger" id="btn-timer-reset">Reset</button>
+                <button class="btn-success" id="btn-timer-start-pause">Start Session</button>
+              </div>
+              <div id="active-workout-exercises" style="margin-top: 1.5rem; text-align: left; width: 100%;">
+                <!-- Dynamic exercise plan listed here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: EXERCISES LIBRARY -->
+      <section id="screen-exercises" class="app-screen">
+        <div class="filter-search-container">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="exercise-search" class="search-input" placeholder="Search exercises...">
+          </div>
+
+          <div class="filter-tabs" id="muscle-filters">
+            <button class="filter-tab active" data-filter="All">All Muscles</button>
+            <button class="filter-tab" data-filter="Chest">Chest</button>
+            <button class="filter-tab" data-filter="Back">Back</button>
+            <button class="filter-tab" data-filter="Legs">Legs</button>
+            <button class="filter-tab" data-filter="Shoulder">Shoulders</button>
+            <button class="filter-tab" data-filter="Arms">Arms</button>
+            <button class="filter-tab" data-filter="Core">Core</button>
+          </div>
+        </div>
+
+        <div class="exercises-grid" id="exercises-library-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- SCREEN: CALCULATORS -->
+      <section id="screen-calculators" class="app-screen">
+        <div class="calculators-layout">
+          <!-- Tabs selection sidebar -->
+          <div class="calc-tabs">
+            <button class="calc-tab-btn active" data-calc="bmi">
+              <i class="fa-solid fa-scale-unbalanced"></i> Body Mass Index (BMI)
+            </button>
+            <button class="calc-tab-btn" data-calc="bmr">
+              <i class="fa-solid fa-heart-pulse"></i> Daily Calories (BMR)
+            </button>
+            <button class="calc-tab-btn" data-calc="onerm">
+              <i class="fa-solid fa-weight-hanging"></i> One Rep Max (1RM)
+            </button>
+          </div>
+
+          <!-- Calculator forms panels -->
+          <div class="glass-card">
+            <!-- BMI Calculator Panel -->
+            <div id="panel-calc-bmi" class="calculator-panel active">
+              <h2 class="form-title">Body Mass Index (BMI) Calculator</h2>
+              <div class="calc-container">
+                <form id="form-bmi" onsubmit="event.preventDefault();">
+                  <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmi-weight" class="form-control" placeholder="e.g. 70" required min="30" max="250">
+                  </div>
+                  <div class="form-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="bmi-height" class="form-control" placeholder="e.g. 175" required min="100" max="250">
+                  </div>
+                  <button type="submit" class="btn-primary" id="btn-calc-bmi" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                    Calculate BMI
+                  </button>
+                </form>
+
+                <div class="gauge-visual">
+                  <div class="gauge-ring-container">
+                    <svg class="gauge-svg" width="160" height="160">
+                      <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                      <circle class="gauge-fg" id="bmi-gauge-fill" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="gauge-center-text">
+                      <div class="gauge-val" id="bmi-value-display">--.-</div>
+                      <div class="gauge-status" id="bmi-status-display">NO DATA</div>
+                    </div>
+                  </div>
+
+                  <div class="gauge-legend">
+                    <div class="legend-bar">
+                      <div class="legend-segment segment-blue"></div>
+                      <div class="legend-segment segment-green"></div>
+                      <div class="legend-segment segment-yellow"></div>
+                      <div class="legend-segment segment-red"></div>
+                    </div>
+                    <div class="legend-labels">
+                      <span>18.5 (Under)</span>
+                      <span>25.0 (Normal)</span>
+                      <span>30.0 (Over)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BMR Calculator Panel -->
+            <div id="panel-calc-bmr" class="calculator-panel">
+              <h2 class="form-title">BMR & Daily Calorie Calculator</h2>
+              <div class="calc-container">
+                <form id="form-bmr" onsubmit="event.preventDefault();">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Age</label>
+                      <input type="number" id="bmr-age" class="form-control" placeholder="e.g. 25" required min="15" max="100">
+                    </div>
+                    <div class="form-group">
+                      <label>Gender</label>
+                      <select id="bmr-gender" class="form-control">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Weight (kg)</label>
+                      <input type="number" id="bmr-weight" class="form-control" placeholder="e.g. 70" required min="30" max="250">
+                    </div>
+                    <div class="form-group">
+                      <label>Height (cm)</label>
+                      <input type="number" id="bmr-height" class="form-control" placeholder="e.g. 175" required min="100" max="250">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="bmr-activity" class="form-control">
+                      <option value="1.2">Sedentary (Little/no exercise)</option>
+                      <option value="1.375">Lightly Active (Light exercise 1-3 days/week)</option>
+                      <option value="1.55">Moderately Active (Moderate exercise 3-5 days/week)</option>
+                      <option value="1.725">Very Active (Hard exercise 6-7 days/week)</option>
+                      <option value="1.9">Extra Active (Extremely active job/training)</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-primary" id="btn-calc-bmr" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                    Calculate Calories
+                  </button>
+                </form>
+
+                <div class="gauge-visual">
+                  <div class="gauge-ring-container">
+                    <svg class="gauge-svg" width="160" height="160">
+                      <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                      <circle class="gauge-fg" id="bmr-gauge-fill" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="gauge-center-text">
+                      <div class="gauge-val" id="bmr-value-display">----</div>
+                      <div class="gauge-status" style="font-size:0.65rem;">kcal/day</div>
+                    </div>
+                  </div>
+                  <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--color-text-muted);">
+                    Basal Metabolic Rate: <strong id="bmr-raw-val" style="color:#ffffff;">--</strong> kcal
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1RM Calculator Panel -->
+            <div id="panel-calc-onerm" class="calculator-panel">
+              <h2 class="form-title">One Rep Max (1RM) Calculator</h2>
+              <div class="calc-container">
+                <form id="form-onerm" onsubmit="event.preventDefault();">
+                  <div class="form-group">
+                    <label>Weight Lifted (kg)</label>
+                    <input type="number" id="onerm-weight" class="form-control" placeholder="e.g. 80" required min="1">
+                  </div>
+                  <div class="form-group">
+                    <label>Reps Completed (1-10 recommended)</label>
+                    <input type="number" id="onerm-reps" class="form-control" placeholder="e.g. 5" required min="1" max="20">
+                  </div>
+                  <button type="submit" class="btn-primary" id="btn-calc-onerm" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                    Calculate Max
+                  </button>
+                </form>
+
+                <div class="gauge-visual">
+                  <div class="gauge-ring-container">
+                    <svg class="gauge-svg" width="160" height="160">
+                      <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                      <circle class="gauge-fg" id="onerm-gauge-fill" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="gauge-center-text">
+                      <div class="gauge-val" id="onerm-value-display">---</div>
+                      <div class="gauge-status" style="font-size:0.65rem;">Estimated 1RM (kg)</div>
+                    </div>
+                  </div>
+                  <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 1rem;" id="onerm-percentage-list">
+                    <!-- Dynamic standard loads (95%, 90% etc) -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: NUTRITION DIET -->
+      <section id="screen-nutrition" class="app-screen">
+        <div class="nutrition-grid">
+          <!-- Meal logger and macro tracker -->
+          <div>
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fa-solid fa-chart-pie"></i> Macronutrient Distribution</h2>
+              </div>
+              <div class="macro-breakdown">
+                <div class="macro-bar macro-carbs">
+                  <div class="macro-bar-label">Carbs: <span id="nut-carbs">0g</span> / 300g</div>
+                  <div class="macro-bar-fill">
+                    <div class="macro-bar-inner" id="macro-fill-carbs"></div>
+                  </div>
+                </div>
+                <div class="macro-bar macro-protein">
+                  <div class="macro-bar-label">Protein: <span id="nut-protein">0g</span> / 150g</div>
+                  <div class="macro-bar-fill">
+                    <div class="macro-bar-inner" id="macro-fill-protein"></div>
+                  </div>
+                </div>
+                <div class="macro-bar macro-fat">
+                  <div class="macro-bar-label">Fats: <span id="nut-fats">0g</span> / 80g</div>
+                  <div class="macro-bar-fill">
+                    <div class="macro-bar-inner" id="macro-fill-fats"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meal logs list -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fa-solid fa-utensils"></i> Meal Logs</h2>
+                <button class="btn-primary" id="btn-open-add-meal">
+                  <i class="fa-solid fa-plus"></i> Add Meal
+                </button>
+              </div>
+              <div class="meal-logs-list" id="meal-logs-container">
+                <!-- Logged meals injected here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Hydration Tracker glass interactive card -->
+          <div class="glass-card hydration-widget">
+            <div class="card-header" style="width: 100%;">
+              <h2 class="card-title"><i class="fa-solid fa-glass-water"></i> Hydration Tracker</h2>
+            </div>
+            
+            <div class="water-cup">
+              <div class="water-fill" id="water-fill-level"></div>
+            </div>
+
+            <div style="font-family: var(--font-header); font-size: 1.5rem; font-weight: 700;" id="water-val-display">
+              0 / 3,000 ml
+            </div>
+            <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+              Daily Hydration Goal
+            </div>
+
+            <div class="hydration-actions">
+              <button class="btn-water" id="btn-water-250"><i class="fa-solid fa-glass-water-droplet"></i> +250 ml</button>
+              <button class="btn-water" id="btn-water-500"><i class="fa-solid fa-mug-hot"></i> +500 ml</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: PROGRESS STATS -->
+      <section id="screen-progress" class="app-screen">
+        <div class="progress-grid">
+          <!-- Live Chart container -->
+          <div class="glass-card chart-panel">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Bodyweight Progress (30 Days)</h2>
+              <button class="btn-primary" id="btn-open-log-weight">
+                <i class="fa-solid fa-plus"></i> Log Weight
+              </button>
+            </div>
+            <div style="position: relative; height: 260px; width: 100%;">
+              <canvas id="weight-progress-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Milestones achievements -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fa-solid fa-trophy"></i> Achievement Badges</h2>
+            </div>
+            <div class="milestones-list" id="achievements-container">
+              <div class="milestone-item achieved" id="milestone-first">
+                <div class="milestone-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="milestone-details">
+                  <h4>First Step Taken</h4>
+                  <p>Welcome! Registered your gym warrior profile.</p>
+                </div>
+              </div>
+              <div class="milestone-item upcoming" id="milestone-workouts">
+                <div class="milestone-icon"><i class="fa-solid fa-award"></i></div>
+                <div class="milestone-details">
+                  <h4>Iron Elite</h4>
+                  <p>Complete 5 active workout routines (Progress: <span id="badge-workout-count">0/5</span>).</p>
+                </div>
+              </div>
+              <div class="milestone-item upcoming" id="milestone-water">
+                <div class="milestone-icon"><i class="fa-solid fa-droplet"></i></div>
+                <div class="milestone-details">
+                  <h4>Hydro King</h4>
+                  <p>Drink over 3,000ml water in a single day.</p>
+                </div>
+              </div>
+              <div class="milestone-item upcoming" id="milestone-nutrition">
+                <div class="milestone-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                <div class="milestone-details">
+                  <h4>Macro Master</h4>
+                  <p>Log a breakfast, lunch, and dinner in a single day.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: ADD MEAL -->
+  <div class="modal-overlay" id="modal-add-meal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Log Food / Meal</h2>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-meal" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Meal Name</label>
+            <input type="text" id="meal-name" class="form-control" placeholder="e.g. Oatmeal with Whey" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="meal-category" class="form-control">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snack">Snack / Shake</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Calories (kcal)</label>
+              <input type="number" id="meal-cal" class="form-control" placeholder="e.g. 450" required min="1">
+            </div>
+            <div class="form-group">
+              <label>Protein (g)</label>
+              <input type="number" id="meal-protein" class="form-control" placeholder="e.g. 30" required min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Carbohydrates (g)</label>
+              <input type="number" id="meal-carbs" class="form-control" placeholder="e.g. 50" required min="0">
+            </div>
+            <div class="form-group">
+              <label>Fats (g)</label>
+              <input type="number" id="meal-fats" class="form-control" placeholder="e.g. 10" required min="0">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">
+            Log Meal Entry
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG WEIGHT -->
+  <div class="modal-overlay" id="modal-log-weight">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Record Daily Bodyweight</h2>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-log-weight" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Today's Weight (kg)</label>
+            <input type="number" step="0.1" id="weight-input" class="form-control" placeholder="e.g. 72.4" required min="30" max="250">
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">
+            Update Weight Chart
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXERCISE INFO MODAL -->
+  <div class="modal-overlay" id="modal-exercise-detail">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-ex-name">Barbell Squat</h2>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-badges">
+          <span class="exercise-badge badge-legs" id="modal-ex-muscle">Legs</span>
+          <span class="difficulty-indicator" id="modal-ex-diff">Intermediate</span>
+          <span class="difficulty-indicator" style="margin-left:auto;"><i class="fa-solid fa-circle-info"></i> Equipment: <strong id="modal-ex-equip">Barbell</strong></span>
+        </div>
+        <p id="modal-ex-desc">Exercise description details loaded dynamically...</p>
+        
+        <h3>Target Steps:</h3>
+        <ol class="steps-list" id="modal-ex-steps">
+          <!-- Injected steps -->
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE CUSTOM WORKOUT ROUTINE -->
+  <div class="modal-overlay" id="modal-custom-workout">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Custom Workout Plan</h2>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-custom-workout" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label>Routine Name</label>
+            <input type="text" id="cust-workout-name" class="form-control" placeholder="e.g. Push Day Elite" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Duration (minutes)</label>
+              <input type="number" id="cust-workout-duration" class="form-control" placeholder="e.g. 45" required min="5" max="180">
+            </div>
+            <div class="form-group">
+              <label>Estimated Calories Burned</label>
+              <input type="number" id="cust-workout-cal" class="form-control" placeholder="e.g. 350" required min="10" max="1500">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select Exercises (Multi-select)</label>
+            <div id="cust-workout-exercises-checklist" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--border-card); padding: 0.5rem; border-radius: 10px; display: flex; flex-direction: column; gap: 0.4rem;">
+              <!-- Dynamic exercise checklist -->
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.25rem; justify-content: center;">
+            Add to Routines
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic sliding notification toasts -->
+  <div class="toast-msg" id="toast-notification">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-text">Success! Workout session saved.</span>
+  </div>
+
+  <!-- Exercises Data File -->
+  <script src="exercises.js"></script>
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
